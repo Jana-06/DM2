@@ -335,7 +335,7 @@ export default function App() {
           {/* Flying Shoe 1 */}
           <FloatingElement className="absolute -top-20 -right-20 md:-right-40 w-64 md:w-96 z-20" delay={0.2} yOffset={40}>
             <img 
-              src="https://picsum.photos/seed/airmax1/800/800" 
+              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&h=800&fit=crop" 
               alt="Nike Air Max" 
               className="w-full h-auto drop-shadow-[0_35px_35px_rgba(0,0,0,0.5)] rotate-[-15deg] grayscale hover:grayscale-0 transition-all duration-700"
               referrerPolicy="no-referrer"
@@ -345,7 +345,7 @@ export default function App() {
           {/* Flying Shoe 2 */}
           <FloatingElement className="absolute -bottom-20 -left-20 md:-left-40 w-48 md:w-80 z-20" delay={1} yOffset={30} duration={5}>
             <img 
-              src="https://picsum.photos/seed/airmax2/800/800" 
+              src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=800&h=800&fit=crop" 
               alt="Nike Air Max" 
               className="w-full h-auto drop-shadow-[0_35px_35px_rgba(0,0,0,0.5)] rotate-[25deg] grayscale hover:grayscale-0 transition-all duration-700"
               referrerPolicy="no-referrer"
@@ -452,7 +452,7 @@ export default function App() {
               <div className="absolute -top-20 -left-20 w-64 h-64 bg-emerald-500/10 rounded-full blur-[100px]" />
               <FloatingElement yOffset={30}>
                 <div className="relative aspect-video rounded-3xl overflow-hidden border border-white/10 bg-zinc-900 shadow-2xl">
-                  <img src="https://picsum.photos/seed/paid/1200/800" alt="Paid Media" className="w-full h-full object-cover opacity-50 grayscale" referrerPolicy="no-referrer" />
+                  <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200&h=800&fit=crop" alt="Paid Media - Nike Ad Campaign" className="w-full h-full object-cover opacity-50 grayscale" referrerPolicy="no-referrer" />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center">
                       <Zap size={48} className="text-emerald-500 mx-auto mb-4" />
@@ -466,14 +466,16 @@ export default function App() {
               <span className="text-emerald-500 font-mono text-xs uppercase tracking-[0.3em] block">📢 Paid Media Analysis</span>
               <h3 className="text-4xl font-black tracking-tighter uppercase italic leading-none">Visibility through <span className="text-emerald-500">Investment</span></h3>
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <a href="https://www.instagram.com/nike/" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-emerald-500/50 transition-all cursor-pointer block">
                   <h5 className="text-white font-bold text-xs uppercase mb-2">Social Ads</h5>
                   <p className="text-zinc-500 text-[10px]">Instagram sponsored posts & YouTube video ads.</p>
-                </div>
-                <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <span className="text-emerald-500 text-[9px] mt-2 inline-block">View Nike Instagram →</span>
+                </a>
+                <a href="https://www.youtube.com/user/nike" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-emerald-500/50 transition-all cursor-pointer block">
                   <h5 className="text-white font-bold text-xs uppercase mb-2">SEM</h5>
                   <p className="text-zinc-500 text-[10px]">Google Ads targeting sports keywords.</p>
-                </div>
+                  <span className="text-emerald-500 text-[9px] mt-2 inline-block">View Nike YouTube →</span>
+                </a>
               </div>
               <p className="text-zinc-400 leading-relaxed">
                 Nike focuses less on product selling and more on emotional storytelling, increasing conversion indirectly. This results in increased brand recall and targeted audience reach.
@@ -488,19 +490,20 @@ export default function App() {
               <h3 className="text-4xl font-black tracking-tighter uppercase italic leading-none">Platforms of <span className="text-emerald-500">Control</span></h3>
               <div className="space-y-4">
                 {[
-                  { title: "Official Website", desc: "The central hub for product storytelling." },
-                  { title: "Nike Mobile App", desc: "Personalized recommendations & member-exclusive content." },
-                  { title: "Email Marketing", desc: "Direct communication and loyalty building." },
+                  { title: "Official Website", desc: "The central hub for product storytelling.", link: "https://www.nike.com" },
+                  { title: "Nike Mobile App", desc: "Personalized recommendations & member-exclusive content.", link: "https://apps.apple.com/app/nike-shoes-apparel-stories/id1095459556" },
+                  { title: "Email Marketing", desc: "Direct communication and loyalty building.", link: "https://www.nike.com/member/settings" },
                 ].map((item, i) => (
-                  <div key={i} className="flex gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <a key={i} href={item.link} target="_blank" rel="noopener noreferrer" className="flex gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-emerald-500/50 transition-all cursor-pointer">
                     <div className="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 shrink-0">
                       <ShieldCheck size={20} />
                     </div>
-                    <div>
+                    <div className="flex-1">
                       <h5 className="text-white font-bold text-sm uppercase">{item.title}</h5>
                       <p className="text-zinc-500 text-xs">{item.desc}</p>
+                      <span className="text-emerald-500 text-[9px] mt-1 inline-block">Visit →</span>
                     </div>
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>
@@ -508,7 +511,7 @@ export default function App() {
               <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-emerald-500/10 rounded-full blur-[100px]" />
               <FloatingElement yOffset={-30} delay={0.5}>
                 <div className="relative aspect-video rounded-3xl overflow-hidden border border-white/10 bg-zinc-900 shadow-2xl">
-                  <img src="https://picsum.photos/seed/owned/1200/800" alt="Owned Media" className="w-full h-full object-cover opacity-50 grayscale" referrerPolicy="no-referrer" />
+                  <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=1200&h=800&fit=crop" alt="Owned Media - Nike Digital Presence" className="w-full h-full object-cover opacity-50 grayscale" referrerPolicy="no-referrer" />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center">
                       <ShoppingBag size={48} className="text-emerald-500 mx-auto mb-4" />
@@ -526,7 +529,7 @@ export default function App() {
               <div className="absolute -top-20 -right-20 w-64 h-64 bg-emerald-500/10 rounded-full blur-[100px]" />
               <FloatingElement yOffset={30} delay={1}>
                 <div className="relative aspect-video rounded-3xl overflow-hidden border border-white/10 bg-zinc-900 shadow-2xl">
-                  <img src="https://picsum.photos/seed/earned/1200/800" alt="Earned Media" className="w-full h-full object-cover opacity-50 grayscale" referrerPolicy="no-referrer" />
+                  <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?w=1200&h=800&fit=crop" alt="Earned Media - Nike Community" className="w-full h-full object-cover opacity-50 grayscale" referrerPolicy="no-referrer" />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center">
                       <Heart size={48} className="text-emerald-500 mx-auto mb-4" />
@@ -543,14 +546,16 @@ export default function App() {
                 Earned media is publicity gained organically through customer interactions. Nike benefits greatly from community participation, social media shares, and viral campaigns.
               </p>
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <a href="https://www.instagram.com/explore/tags/justdoit/" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-emerald-500/50 transition-all cursor-pointer block">
                   <h5 className="text-white font-bold text-xs uppercase mb-2">UGC</h5>
                   <p className="text-zinc-500 text-[10px]">Users posting workout achievements promote the brand organically.</p>
-                </div>
-                <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <span className="text-emerald-500 text-[9px] mt-2 inline-block">#JustDoIt →</span>
+                </a>
+                <a href="https://www.nike.com/athletes" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-emerald-500/50 transition-all cursor-pointer block">
                   <h5 className="text-white font-bold text-xs uppercase mb-2">Endorsements</h5>
                   <p className="text-zinc-500 text-[10px]">Athlete endorsements and social media shares drive high trust.</p>
-                </div>
+                  <span className="text-emerald-500 text-[9px] mt-2 inline-block">Nike Athletes →</span>
+                </a>
               </div>
             </div>
           </div>
@@ -625,19 +630,29 @@ export default function App() {
       </section>
 
       {/* Video Explanation */}
-      <section className="relative py-32 px-6 z-10 max-w-4xl mx-auto">
+      <section className="relative py-32 px-6 z-10 max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <span className="text-emerald-500 font-mono text-xs uppercase tracking-[0.3em] mb-4 block">🎙️ Case Study Explanation</span>
           <h3 className="text-3xl md:text-5xl font-black tracking-tighter mb-6 uppercase italic">Expert Analysis</h3>
         </div>
 
-        <div className="aspect-video rounded-3xl overflow-hidden bg-white/5 border border-white/10 relative group shadow-2xl shadow-emerald-500/10">
-          <iframe 
-            src="https://drive.google.com/file/d/1N4RS4K4ofVGH9y8Iei3_YPX4rHcUUq-9/preview"
-            className="w-full h-full"
-            allow="autoplay; encrypted-media"
-            allowFullScreen
-          />
+        <div className="grid md:grid-cols-2 gap-8">
+          <div className="aspect-video rounded-3xl overflow-hidden bg-white/5 border border-white/10 relative group shadow-2xl shadow-emerald-500/10">
+            <iframe 
+              src="https://drive.google.com/file/d/1MhuKoO6ajmE3Dko8x98mrnG7nrdyTX5_/preview"
+              className="w-full h-full"
+              allow="autoplay; encrypted-media"
+              allowFullScreen
+            />
+          </div>
+          <div className="aspect-video rounded-3xl overflow-hidden bg-white/5 border border-white/10 relative group shadow-2xl shadow-emerald-500/10">
+            <iframe 
+              src="https://drive.google.com/file/d/14qCF0LmyL78ernQbjLF-aTzvHRgcXKfK/preview"
+              className="w-full h-full"
+              allow="autoplay; encrypted-media"
+              allowFullScreen
+            />
+          </div>
         </div>
         
         <div className="mt-12 text-center">
